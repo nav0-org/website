@@ -13,14 +13,14 @@ description: "Release notes and changelog for Nav0 Browser. See what's new in ev
 <ReleasesStats />
 
 <ReleasesLatestHero>
-A redesign release — a neutral design system with cool-grey chrome, white pages and one blue accent replaces the v0.3.0 "paper and red" look, alongside privacy, security and tab-lifecycle fixes found during the work.
+Tabs can now be dragged with the mouse — along the strip to reorder them, and out of it onto another window or into a new one — and a tab that changes windows keeps its page running instead of loading again.
 
 <template #summary>
 
-- Red now appears only for danger; menus, palettes and Settings share one blue selection style and a frosted material, and private windows switch from a red chip to a lavender strip with a "Private" label
-- Built-in pages no longer request remote favicons — they show only local copies from an on-device cache — and private-window favicons stay in memory
-- Page data is escaped on Downloads, History, Bookmarks and Settings, the certificate warning can no longer be skipped by revisiting a URL, and CAPTCHA challenges are no longer hidden by the ad blocker
-- Downloads keep running when a window closes, and pages that close themselves no longer leave a dead tab behind
+- Drag a tab along the strip to reorder it, or out of the strip onto another window or into a new one; on macOS the drag carries on across Spaces and full-screen windows
+- Moving a tab between windows no longer reloads it — history, scroll position, form input and playing media survive
+- A muted tab shows a mark beside its favicon, and the downloads button marks each download's start, finish or failure
+- reCAPTCHA no longer times out waiting on a storage-access prompt, permission prompts go away with the page that asked, and the tab menu opens on suspended tabs
 
 </template>
 </ReleasesLatestHero>
@@ -28,10 +28,18 @@ A redesign release — a neutral design system with cool-grey chrome, white page
 <div class="releases-timeline">
 
 <div class="release-list-item">
+  <a href="/releases/v0.5.1">
+    <h2>v0.5.1</h2>
+  </a>
+  <div class="release-meta">December 2, 2026 <span class="release-badge latest">Latest</span></div>
+  <p class="release-excerpt">Adds dragging tabs to reorder them and to move them between windows with their pages still running, a mark on muted tabs, and start and finish marks on the downloads button, and fixes reCAPTCHA timing out, permission prompts that outlived their page, and the tab menu not opening on suspended tabs.</p>
+</div>
+
+<div class="release-list-item">
   <a href="/releases/v0.5.0">
     <h2>v0.5.0</h2>
   </a>
-  <div class="release-meta">November 27, 2026 <span class="release-badge latest">Latest</span></div>
+  <div class="release-meta">November 27, 2026</div>
   <p class="release-excerpt">Replaces the v0.3.0 "paper and red" look with a neutral design system across every window, menu and built-in page, stops built-in pages from requesting remote favicons, escapes page data on the built-in pages, keeps downloads running when a window closes, and stops the ad blocker hiding CAPTCHA challenges.</p>
 </div>
 
