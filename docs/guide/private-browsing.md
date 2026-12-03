@@ -1,14 +1,16 @@
 ---
-title: 'Nav0 Private Browsing — How Private Mode Works'
-description: "Nav0's private browsing mode uses a separate database partition, clears all data on window close, and blocks cross-contamination with normal windows. Learn how it works."
-eyebrow: Feature Guide
+title: 'Private Windows — How Private Browsing Works in Nav0'
+description: 'Nav0 private windows keep history, cookies and cache in memory and wipe them when you close the last private tab or quit. What they keep, and where.'
+eyebrow: Privacy & Security
+tagline: 'A separate session held in memory, wiped when you close the last private tab or quit.'
+verifiedIn: 'v0.5.1'
 head:
   - - meta
     - property: og:type
       content: article
   - - meta
     - property: article:section
-      content: Features
+      content: Documentation
   - - script
     - type: application/ld+json
     - |
@@ -18,42 +20,42 @@ head:
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does private browsing work in Nav0?",
+            "name": "Does Nav0 save anything from a private window to disk?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nav0's private browsing runs in a completely separate database partition. No history, cookies, cache, or site data from private windows is stored in the normal database. When the private window closes, its entire database is deleted. Private tabs cannot be moved to normal windows, and the tab switcher filters by context."
+              "text": "History, bookmarks, the downloads list, cookies, cache and site data from a private window are kept in memory only. Files you download are saved to your disk like any other download. Nav0 never records private tabs in Recently Closed or in the session it restores at launch."
             }
           },
           {
             "@type": "Question",
-            "name": "Is Nav0 private browsing actually private?",
+            "name": "When is my private browsing data deleted?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nav0's private mode is more private than most browsers because Nav0 itself collects zero data. There is no telemetry, no sync service, and no account system that could leak your private browsing activity. However, private browsing does not hide your activity from your ISP, network administrator, or the websites you visit. For that, you need a VPN or Tor."
+              "text": "When you close the last private tab, when you choose File › Close Window in the macOS menu bar on the last private window, and when you quit Nav0."
             }
           },
           {
             "@type": "Question",
-            "name": "What data is deleted when I close a private window in Nav0?",
+            "name": "Do two private windows share data?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Everything. When a private window closes, Nav0 deletes the entire private database partition, which includes all browsing history, cookies, cached files, site data, local storage, and session data from that window. Nothing persists."
+              "text": "Yes. All private windows use one in-memory session and one in-memory database, so they share cookies, logins and history. Nothing is wiped while any of them is still open."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I move tabs between private and normal windows?",
+            "name": "Do my cookie and proxy settings apply in private windows?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Private and normal windows are fully isolated. Tabs cannot be moved or dragged between them. The Cmd+O tab switcher only shows tabs matching the current context — private windows see only private tabs, and normal windows see only normal tabs."
+              "text": "No. The third-party cookie policy, Block all cookies and the proxy from Settings › Network apply to normal windows. The ad blocker and the user agent apply to private windows too."
             }
           },
           {
             "@type": "Question",
-            "name": "Do bookmarks and downloads from private browsing persist?",
+            "name": "Can I move a tab between a private and a normal window?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Downloads persist because downloaded files are saved to your filesystem. Bookmarks created in private mode are saved to the normal bookmark database and persist after the private window closes. Browsing history, cookies, and cache from private mode do not persist."
+              "text": "No. Private and normal windows use separate sessions, so Nav0 doesn't move tabs between them, and a tab in a private window can't be moved to another private window either. You can reorder tabs within a private window."
             }
           }
         ]
@@ -64,152 +66,152 @@ head:
       {
         "@context": "https://schema.org",
         "@type": "HowTo",
-        "name": "How to Use Private Browsing in Nav0",
-        "description": "Open a private browsing window in Nav0 that uses a separate database partition and deletes all data when closed.",
+        "name": "How to open and end a private session in Nav0",
         "step": [
           {
             "@type": "HowToStep",
-            "name": "Open a private window",
-            "text": "Press Cmd+Shift+N on macOS or Ctrl+Shift+N on Windows/Linux. You can also use File menu or the options menu to select New Private Window."
+            "position": 1,
+            "text": "Press ⇧⌘N / Ctrl+Shift+N, or choose New Private Window from the ⋮ menu (also File › New Private Window in the macOS menu bar)."
           },
           {
             "@type": "HowToStep",
-            "name": "Browse privately",
-            "text": "Private windows operate on a separate storage partition. Cookies, history, cache, and local storage are isolated from your normal browsing windows."
+            "position": 2,
+            "text": "Browse. Every tab you open in that window, by ⌘T / Ctrl+T or from a link, belongs to the private session too."
           },
           {
             "@type": "HowToStep",
-            "name": "Close to delete all data",
-            "text": "When you close the last private window, Nav0 deletes the entire private database partition. All history, cookies, cached files, and session data are permanently removed."
+            "position": 3,
+            "text": "To end the session, close the window's tabs (⌘W / Ctrl+W on the last one), choose File › Close Window in the macOS menu bar, or quit Nav0."
           }
         ]
       }
 ---
 
-# Private Browsing
+# Private Windows
 
-Nav0's private browsing mode provides a clean, isolated session that leaves no trace when you close the window. Combined with Nav0's zero-telemetry architecture, private browsing in Nav0 is genuinely private — there is no server-side component that could record your activity.
+A private window runs on its own browsing session and its own database, both held in memory, and Nav0 wipes them when you close the last private tab or quit.
 
-## How to Open a Private Window
+::: tip At a glance
+- **Open one:** <kbd>⇧⌘N</kbd> (macOS) / <kbd>Ctrl+Shift+N</kbd> (Windows, Linux), **New Private Window** in the <kbd>⋮</kbd> menu, or `nav0 -p` in a terminal.
+- **How to tell:** a lavender tab strip with a **Private** label at its left.
+- **Kept in memory only:** history, bookmarks, the downloads list, cookies, cache, site data and permission answers.
+- **Wiped:** when you close the last private tab, and when you quit Nav0. See [when the private session is wiped](#when-the-private-session-is-wiped).
+- **Applied to private windows:** the ad blocker and the user agent. Your cookie settings and your proxy apply to normal windows.
+:::
 
-- **Keyboard:** Cmd+Shift+N (macOS) or Ctrl+Shift+N (Windows/Linux)
-- **Menu:** File → New Private Window
-- **Options menu:** Click the menu icon → New Private Window
+<figure class="guide-shot">
+  <img src="/guide/private-window.webp" alt="A Nav0 private window showing the Wikipedia article 'Private browsing'. The tab strip is lavender, with an eye-off icon and the label 'Private' at its left." width="1024" height="678" loading="lazy" decoding="async">
+  <figcaption>A private window: a lavender tab strip, with the <strong>Private</strong> label at its left.</figcaption>
+</figure>
 
-## How It Works
+## How to use it
 
-### Separate Database Partition
+1. Press <kbd>⇧⌘N</kbd> / <kbd>Ctrl+Shift+N</kbd>, or choose **New Private Window** from the <kbd>⋮</kbd> menu (also **File › New Private Window** in the macOS menu bar).
+2. Browse. Every tab you open in that window, by <kbd>⌘T</kbd> / <kbd>Ctrl+T</kbd> or from a link, belongs to the private session too.
+3. To end the session, close the window's tabs (<kbd>⌘W</kbd> / <kbd>Ctrl+W</kbd> on the last one), choose **File › Close Window** in the macOS menu bar, or quit Nav0.
 
-Private windows operate on a completely separate storage partition (`persist:private`). This means:
+From a terminal, once the `nav0` command is installed ([Command Line](/guide/command-line)):
 
-- Private windows have their own cookie jar
-- Private windows have their own browsing history database
-- Private windows have their own cache
-- Private windows have their own local storage and session storage
+```bash
+nav0 -p
+```
 
-None of this data is shared with or accessible from normal windows.
+```bash
+nav0 -p -u duckduckgo.com en.wikipedia.org/wiki/Private_browsing
+```
 
-### Full Cleanup on Close
+The first opens a private window on a new tab. The second opens one with each address in its own tab.
 
-When the last private window closes, Nav0 **deletes the entire private database**. This is not a selective cleanup — the entire partition is removed, including:
+<figure class="guide-shot">
+  <img src="/guide/cli-private-window.webp" alt="A private window with two tabs, 'DuckDuckGo - Protection. Pri…' and 'Private browsing - Wikipedia', showing duckduckgo.com." width="1024" height="678" loading="lazy" decoding="async">
+  <figcaption>A private window with two tabs, DuckDuckGo and the Wikipedia article, with duckduckgo.com showing.</figcaption>
+</figure>
 
-- All browsing history
-- All cookies and site data
-- All cached files
-- All local storage and session storage
-- All service worker registrations
+## What a private window keeps, and where
 
-There is no way to recover this data after closing the private window.
+| | Normal window | Private window |
+| --- | --- | --- |
+| History | `database.db` in your Nav0 profile | An in-memory database |
+| Bookmarks and Reading Queue | On disk | In memory. Your saved bookmarks don't appear, and a bookmark you add here is lost when the session ends. |
+| Downloads list | On disk | In memory. The **files** you download are saved to disk as usual and stay there. |
+| Cookies, cache, local storage, other site data | The `persist:browsertabs` session, stored in your profile | The `private` session, held in memory |
+| Site icons | Cached in `database.db` | Cached in the in-memory database |
+| Permission answers | **Always Allow** / **Always Deny** are saved | Every answer lasts only for that tab. Answers saved from normal windows are not used. See [Site Permissions](/guide/permissions). |
+| Recently Closed tabs and windows | Recorded | Not recorded: the menu says "Not available in private mode" |
+| Session restore at launch | Saved every 60 seconds | Never saved |
+| Ad blocker, user agent | Applied | Applied |
+| Third-party cookie policy, Block all cookies, proxy | Applied | Not applied |
 
-### Session Isolation
+<figure class="guide-shot">
+  <img src="/guide/private-options-history.webp" alt="The ⋮ menu in a private window with the History submenu open. Under 'Recently Closed' and 'Recently Closed Windows' it reads 'Not available in private mode'." width="604" height="545" loading="lazy" decoding="async">
+  <figcaption>The History submenu in a private window: no recently closed tabs or windows.</figcaption>
+</figure>
 
-Private and normal windows are fully isolated from each other:
+<figure class="guide-shot">
+  <img src="/guide/private-new-tab.webp" alt="A new tab in a private window, with the greeting 'The day is young' and a search box reading 'Search tabs, bookmarks, history, downloads or the web...'." width="1024" height="678" loading="lazy" decoding="async">
+  <figcaption>A new tab in a private window, under the lavender strip.</figcaption>
+</figure>
 
-| Aspect           | Behavior                                                                             |
-| ---------------- | ------------------------------------------------------------------------------------ |
-| **Cookies**      | Private windows have a separate cookie jar — not shared with normal windows          |
-| **History**      | Private browsing history is not recorded in the normal history database              |
-| **Cache**        | Separate cache — cached files from normal browsing are not available in private mode |
-| **Tab movement** | Tabs cannot be moved or dragged between private and normal windows                   |
-| **Tab switcher** | Cmd+O only shows tabs matching the current context (private or normal)               |
-| **Permissions**  | Permission decisions in private mode are session-only — not saved                    |
+## When the private session is wiped
 
-## What Private Browsing Does
+All private windows share **one** session and **one** in-memory database. Nothing is wiped while any private window is still open.
 
-- **No history recorded** — Pages visited in private mode are not added to your browsing history
-- **Cookies cleared on close** — All cookies from the private session are deleted when the window closes
-- **Cache cleared on close** — Cached files do not persist
-- **Separate from normal browsing** — Sites you're logged into in normal windows are not logged in in private windows
-- **Permission prompts show private indicator** — Permission prompts display a visual indicator that you're in private mode
+The session is wiped when:
 
-## What Private Browsing Does Not Do
+- you close the **last** tab of the last private window;
+- you choose **File › Close Window** in the macOS menu bar on the last private window;
+- you **quit** Nav0 while a private window is open.
 
-Private browsing protects against local traces on your device. It does **not** protect against:
+The wipe cancels downloads still in progress in the private session, forgets the permission answers Nav0 holds in memory, closes the session's open connections, clears its login (HTTP auth) cache, DNS cache, HTTP cache, code caches, cookies and site storage, and replaces the in-memory database with an empty one.
 
-- **Your ISP** — Your internet service provider can still see the domains you visit
-- **Network administrators** — Your employer or school network can monitor traffic
-- **Websites you visit** — Sites can still log your IP address and activity
-- **DNS queries** — Your DNS provider can see domain lookups
-- **Downloads** — Files you download are saved to your filesystem and persist after closing
+## What it doesn't do
 
-For protection against network-level surveillance, you need a VPN or the Tor network. Nav0 supports [proxy configuration](/guide/privacy-protection#proxy-configuration) for routing traffic through external services.
+- **It doesn't hide you from websites or your network.** Sites still see your IP address, and anything you sign in to works as usual until the session ends. Your network, ISP or employer can see the connections as with any window.
+- **It doesn't delete files you download.** Only the record of the download is in memory.
+- **It doesn't give each private window its own session.** Two private windows share cookies and logins.
+- **No moving tabs in or out.** Tabs can't move between a private and a normal window, or between two private windows. You can reorder them within the window. See [Moving Tabs](/guide/moving-tabs).
+- **No Reopen Closed Tab** for private tabs, and private windows are never restored at launch.
+- **No extra protection.** The ad blocker and user agent work as in normal windows; there is no stricter mode.
 
-## What Persists After Closing
+## Privacy notes
 
-| Data                 | Persists?                               |
-| -------------------- | --------------------------------------- |
-| Browsing history     | No                                      |
-| Cookies              | No                                      |
-| Cache                | No                                      |
-| Local storage        | No                                      |
-| Session storage      | No                                      |
-| Downloaded files     | Yes — saved to your filesystem          |
-| Bookmarks created    | Yes — saved to normal bookmark database |
-| Permission decisions | No — session-only                       |
+- The private database is SQLite opened as `:memory:`. When the session is wiped, Nav0 closes it and opens a fresh, empty one.
+- The private session is the Electron partition named `private`. It has no `persist:` prefix, which is what makes Electron keep it in memory instead of under your profile folder.
+- Older Nav0 builds kept private data on disk. At every launch, v0.5.1 deletes a leftover `private-database.db` (with its `-wal` and `-shm` files) and a leftover `Partitions/private/` folder from the profile, if they exist.
+- Private windows are skipped when Nav0 saves the session it restores at launch, and their tabs are never recorded as closed tabs.
 
-## Private Browsing + Nav0's Privacy Features
+## Verify it yourself
 
-All of Nav0's privacy features are active in private browsing mode:
+- One partition per kind of window: [`app-window.ts` L94–L99](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/browser/app-window.ts#L94-L99), and the partition names: [`app-constants.ts` L435–L442](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/constants/app-constants.ts#L435-L442)
+- The in-memory database and the deletion of the old on-disk file: [`database-manager.ts` L28–L74](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/database/database-manager.ts#L28-L74)
+- What the wipe clears: [`app-window.ts` L339–L385](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/browser/app-window.ts#L339-L385)
+- When it runs: [`app-window-manager.ts` L279–L306](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/browser/app-window-manager.ts#L279-L306) (last private window) and [`index.ts` L170–L178](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/index.ts#L170-L178) (quit)
+- Cookie policy and proxy, set on the browsing session: [`settings-enforcer.ts` L193–L195](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/settings/settings-enforcer.ts#L193-L195) and [L290–L291](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/settings/settings-enforcer.ts#L290-L291)
+- Leftover private partition removed at launch: [`app-window-manager.ts` L148–L161](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/browser/app-window-manager.ts#L148-L161)
+- No moving tabs to or from private windows: [`app-window-manager.ts` L207–L242](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/browser/app-window-manager.ts#L207-L242)
 
-- **Ad blocker** — Active with the same configuration as normal browsing
-- **Third-party cookie blocking** — Active (default)
-- **HTTPS enforcement** — Active
-- **User agent spoofing** — Active with the same preset
-- **Fingerprinting protection** — Active
-- **Popup blocking** — Active with the same policy
+## FAQ
 
-Private browsing adds an additional layer on top of these protections, not a replacement for them.
+### Does Nav0 save anything from a private window to disk?
 
-## Compared to Other Browsers
+History, bookmarks, the downloads list, cookies, cache and site data from a private window are kept in memory only. Files you download are saved to your disk like any other download. Nav0 never records private tabs in Recently Closed or in the session it restores at launch.
 
-| Feature                      | Nav0              | Chrome              | Firefox             | Brave               |
-| ---------------------------- | ----------------- | ------------------- | ------------------- | ------------------- |
-| Separate storage partition   | Yes               | Yes                 | Yes                 | Yes                 |
-| Full cleanup on close        | Yes               | Yes                 | Yes                 | Yes                 |
-| No telemetry in private mode | Yes               | No                  | Partial             | Partial             |
-| No sync/account leakage      | Yes (no accounts) | Risk if signed in   | Risk if signed in   | Risk if signed in   |
-| No server-side record        | Yes               | No (Google may log) | Depends on settings | Depends on settings |
+### When is my private browsing data deleted?
 
-The key difference: because Nav0 has no accounts, no sync, and no telemetry, there is no server-side component that could inadvertently record your private browsing activity. In browsers with account systems, private mode data can leak through sync services, crash reports, or telemetry — even if the browser claims it doesn't.
+When you close the last private tab, when you choose **File › Close Window** in the macOS menu bar on the last private window, and when you quit Nav0.
 
-## Frequently Asked Questions
+### Do two private windows share data?
 
-### Can I have multiple private windows open at once?
+Yes. All private windows use one in-memory session and one in-memory database, so they share cookies, logins and history. Nothing is wiped while any of them is still open.
 
-Yes. All private windows share the same private partition, so they share cookies and session state with each other. When the _last_ private window closes, all private data is deleted.
+### Do my cookie and proxy settings apply in private windows?
 
-### Are tabs from private windows shown in the Command-K search?
+No. The third-party cookie policy, **Block all cookies** and the proxy from **Settings › Network** apply to normal windows. The ad blocker and the user agent apply to private windows too.
 
-No. Command-K and the Cmd+O tab switcher only show tabs from the current context. When searching from a private window, only private tabs appear. When searching from a normal window, only normal tabs appear.
+### Can I move a tab between a private and a normal window?
 
-### Can websites detect that I'm in private browsing?
-
-Some websites attempt to detect private browsing by testing browser APIs that behave differently in private mode (e.g., storage quota limits). Nav0 does not add specific countermeasures against private mode detection beyond what Chromium provides.
-
-### Is private browsing suitable for sensitive activities?
-
-Private browsing is suitable for keeping your browsing history off your local device. For sensitive activities that require network-level anonymity (journalism, activism, whistleblowing), combine Nav0's private mode with a VPN or Tor. Private browsing alone does not provide anonymity.
+No. Private and normal windows use separate sessions, so Nav0 doesn't move tabs between them, and a tab in a private window can't be moved to another private window either. You can reorder tabs within a private window.
 
 ---
 
-_See also: [Privacy & Tracking Protection](/guide/privacy-protection) · [Ad Blocker](/guide/ad-blocker) · [Features Overview](/guide/features)_
+_Nav0 is a minimal, privacy-focused browser that collects zero data. It's open source, free, and built on the belief that your browser should do one thing well: let you browse the web. [Get started](/guide/getting-started)._

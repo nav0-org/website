@@ -1,14 +1,16 @@
 ---
-title: 'Nav0 Tab Management — Tabs, Pinning, Hibernation & Multi-Window'
-description: 'Nav0 offers full tab management with pinning, hibernation, drag-and-drop between windows, tab restoration, Command-K search, and the Cmd+O tab switcher.'
-eyebrow: Feature Guide
+title: 'Tab Management — Open, Pin, Mute and Close Tabs in Nav0'
+description: 'How tabs work in Nav0 v0.5.1: where new tabs open, pinning and muting, the tab menu, closing and reopening tabs, and hibernation after 72 hours unused.'
+eyebrow: Tabs & Windows
+tagline: 'Where new tabs open, what the tab menu does, and what happens to tabs you close or leave alone.'
+verifiedIn: 'v0.5.1'
 head:
   - - meta
     - property: og:type
       content: article
   - - meta
     - property: article:section
-      content: Features
+      content: Documentation
   - - script
     - type: application/ld+json
     - |
@@ -18,42 +20,26 @@ head:
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does Nav0 support tab pinning?",
+            "name": "What happens to tabs I don't look at for a long time?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Right-click any tab and select Pin Tab. Pinned tabs are compacted to show only the favicon, stay anchored to the left of the tab strip, and persist across sessions."
+              "text": "Nav0 checks once an hour and unloads any tab you haven't switched to for more than 72 hours. The tab keeps its place, title and icon, and loads its page again when you click it. Its back/forward history, scroll position and anything typed into the page are lost. There is no setting to turn this off."
             }
           },
           {
             "@type": "Question",
-            "name": "Does Nav0 have tab hibernation or sleeping tabs?",
+            "name": "Are pinned tabs saved with the session?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Nav0 automatically suspends tabs that have been inactive for 72 hours or more. Hibernated tabs free up memory and CPU while preserving your session. They reload on demand when you click on them."
+              "text": "Yes. The saved session records which tabs are pinned, and a restored session puts the pins back. See Sessions & Restore."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I restore recently closed tabs in Nav0?",
+            "name": "Can I close a tab with a middle click?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Nav0 tracks up to 10 recently closed tabs and up to 3 recently closed windows. Use Cmd+Shift+T (macOS) or Ctrl+Shift+T (Windows/Linux) to reopen the last closed tab, or access the full list from the menu."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I move tabs between windows in Nav0?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Use the Cmd+O tab switcher to see all open tabs across all windows, organized by window. You can drag and drop tabs between windows directly from this overlay, or right-click a tab and choose Move to New Window."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the Cmd+O tab switcher in Nav0?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cmd+O (or Ctrl+O on Windows/Linux) opens a visual grid overlay showing all open tabs organized by window. Each window group is color-coded. You can search, filter, switch tabs with keyboard navigation, and drag-and-drop tabs between windows."
+              "text": "No. Nav0 has no middle-click action on tabs. Close a tab with its × button, ⌘W / Ctrl+W, or Close Tab in the tab's right-click menu."
             }
           }
         ]
@@ -62,152 +48,145 @@ head:
 
 # Tab Management
 
-Nav0 provides a full-featured tab system designed for efficiency. Open as many tabs as you need, organize them across windows, and let hibernation handle the memory.
+Each Nav0 window has one row of tabs: new tabs open at the end of it or next to the page that opened them, pinned tabs shrink to an icon on the left, and a tab you haven't looked at for 72 hours is unloaded until you come back to it.
 
-## Opening & Closing Tabs
+::: tip At a glance
+- **New tab:** <kbd>⌘T</kbd> / <kbd>Ctrl+T</kbd>, or the **+** button after the last tab ("New tab").
+- **Close a tab:** <kbd>⌘W</kbd> / <kbd>Ctrl+W</kbd>, or the **×** on the tab. Closing a window's last tab closes the window.
+- **Reopen a closed tab:** a tab closed with its **×** or the tab menu comes back with <kbd>⇧⌘T</kbd> / <kbd>Ctrl+Shift+T</kbd>, or from **⋮ › History › Recently Closed**. See [Sessions & Restore](/guide/sessions).
+- **Tab menu:** right-click a tab to pin, reload, duplicate, print, mute, move or close it.
+- **Private windows:** the same tab strip, but closed tabs are not remembered.
+:::
 
-| Action                 | Shortcut (macOS) | Shortcut (Windows/Linux) |
-| ---------------------- | ---------------- | ------------------------ |
-| New tab                | Cmd+T            | Ctrl+T                   |
-| Close tab              | Cmd+W            | Ctrl+W                   |
-| Reopen last closed tab | Cmd+Shift+T      | Ctrl+Shift+T             |
+<figure class="guide-shot">
+  <img src="/guide/tabs-pinned-muted.webp" alt="The Nav0 tab strip. At the left, two pinned tabs show only the GitHub and DuckDuckGo icons. They are followed by tabs titled Web browser…, Hacker News, MDN Web Docs, Lobsters, Home - BB… with a muted-speaker icon, and The Verge." width="1024" height="86" loading="lazy" decoding="async">
+  <figcaption>Two pinned tabs at the left show only their icons. The "Home - BB…" tab is muted: a speaker with an × sits after its icon.</figcaption>
+</figure>
 
-- **New tabs open in the background** — Opening a link in a new tab doesn't steal focus from your current page
-- **Middle-click to close** — Click the middle mouse button on any tab to close it
-- **Close from context menu** — Right-click a tab for Close, Close Other Tabs, and more
+## How to use it
 
-## Tab Strip
+### Open tabs
 
-The tab strip is designed for heavy tab use:
+| How you open it | Where the tab goes | In front or behind |
+| --- | --- | --- |
+| <kbd>⌘T</kbd> / <kbd>Ctrl+T</kbd>, the **+** button, **⋮ › New Tab** | End of the strip | In front, on the New Tab page |
+| A link that opens a new tab (a `target="_blank"` link, <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click, middle-click) | Right after the page it came from | Behind |
+| Right-click a link › **Open link in new tab** | Right after the page it came from | Behind |
+| A result in [Command K](/guide/command-k) that isn't an open tab (an open tab is switched to) | End of the strip | In front |
 
-- **Scrollable** — When tabs exceed the window width, the strip scrolls horizontally instead of shrinking tabs to unreadable sizes. Tabs maintain a minimum readable width.
-- **Drag to reorder** — Click and drag any tab to rearrange it within the strip
-- **Loading indicator** — A spinner appears in the favicon area while a page is loading
-- **Favicon display** — Each tab shows the site's favicon for quick identification
+A tab opened from a page always goes immediately to the right of that page, so several links opened one after another end up in reverse order: the newest sits next to the page. New tabs never go in among pinned tabs; they start after the last pinned tab.
 
-## Tab Pinning
+When the tabs no longer fit, each one shrinks from 220 px down to 72 px wide. Past that the strip scrolls: arrow buttons ("Scroll tabs left", "Scroll tabs right") appear at its ends and move it 200 px per click. Hover a tab to see its full title.
 
-Pin frequently-used tabs to keep them compact and persistent:
+To switch tabs, click one, use [Tab Jump](/guide/tab-jump) (<kbd>⌥</kbd> / <kbd>Alt</kbd> + the tab's number), the [Tab Switcher](/guide/tab-switcher) (<kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd>), or [Command K](/guide/command-k).
 
-1. Right-click a tab → **Pin Tab**
-2. The tab compresses to show only the favicon
-3. Pinned tabs anchor to the left side of the tab strip
+### Reorder tabs
 
-Pinned tabs survive browser restarts and stay in place when you open and close other tabs. Unpin anytime with right-click → Unpin Tab.
+Drag a tab along the strip. The other tabs slide out of its way, and the strip scrolls when you hold the tab near either end. Press <kbd>Esc</kbd> during the drag to put it back. Pinned tabs only move among pinned tabs, and unpinned among unpinned. Dragging a tab out of the strip moves it to another window: see [Moving Tabs Between Windows](/guide/moving-tabs).
 
-## Tab Context Menu
+In normal windows on macOS the drag is the system's own: the tab stays dimmed in its place, a marker shows where it will land, and it moves when you let go. See [On macOS](/guide/moving-tabs#on-macos).
 
-Right-click any tab to access:
+### The tab menu
 
-| Action                 | What It Does                       |
-| ---------------------- | ---------------------------------- |
-| **Reload**             | Refresh the tab's page             |
-| **Duplicate**          | Open a copy of the tab             |
-| **Pin / Unpin**        | Toggle tab pinning                 |
-| **Mute / Unmute**      | Toggle audio for the tab           |
-| **Move to New Window** | Detach the tab into its own window |
-| **Close**              | Close the tab                      |
-| **Close Other Tabs**   | Close all tabs except this one     |
+Right-click any tab:
 
-## Tab Hibernation
+<figure class="guide-shot">
+  <img src="/guide/tab-context-menu.webp" alt="The right-click menu of a tab: Pin Tab; Reload Tab, Hard Reload Tab, Duplicate Tab, Print…; Mute Tab; Move to Another Window with a submenu arrow, Close Tab, Close Other Tabs." width="340" height="360" loading="lazy" decoding="async">
+  <figcaption>The tab menu of an unpinned tab in a normal window.</figcaption>
+</figure>
 
-Nav0 automatically hibernates tabs that have been inactive for **72 hours or more**. Hibernated tabs:
+| Item | What it does |
+| --- | --- |
+| **Pin Tab** / **Unpin Tab** | Pins the tab: it shrinks to a 36 px icon with no title and no × button, and moves to the end of the pinned group at the left. Unpinning puts it first among the unpinned tabs. |
+| **Reload Tab** | Reloads the page. On a tab that hasn't loaded yet (restored or hibernated), loads it, without switching to it. |
+| **Hard Reload Tab** | Clears the site's stored data and the browser cache, then reloads the page. |
+| **Duplicate Tab** | Opens the same web address in a new tab at the end of the strip, in front. The copy starts fresh: no back/forward history, and it isn't pinned. |
+| **Print…** | Opens the print dialog for that tab's page. Greyed out while the tab has no page loaded. |
+| **Mute Tab** / **Unmute Tab** | Silences the tab. A speaker with an × (tooltip "Muted") appears after its icon. The mark is only a sign: to unmute, use this menu again. |
+| **Move to Another Window** | Moves the tab, page still running, to a new window or another open window. Not in private windows. See [Moving Tabs Between Windows](/guide/moving-tabs). |
+| **Close Tab** | Closes the tab. It goes into **Recently Closed**. |
+| **Close Other Tabs** | Closes every other tab in the window, **pinned tabs included**. Greyed out when the tab is the only one. |
 
-- **Free memory and CPU** — The tab's web content is unloaded from memory
-- **Preserve your session** — The tab's URL, title, and favicon remain in the tab strip
-- **Reload on demand** — Click a hibernated tab to reload it
+<figure class="guide-shot">
+  <img src="/guide/tab-context-menu-pinned.webp" alt="The right-click menu of a pinned tab. The first item reads Unpin Tab, and Print… is greyed out." width="340" height="360" loading="lazy" decoding="async">
+  <figcaption>The tab menu of a pinned tab: the first item reads Unpin Tab, and Print… is greyed out.</figcaption>
+</figure>
 
-This means you can keep dozens of tabs open without the memory cost. Only the tabs you're actively using consume resources.
+### Close and reopen tabs
 
-Hibernation is automatic — there's nothing to configure. Nav0 checks for inactive tabs periodically and suspends them in the background.
+- Click the **×** on a tab (its tooltip reads "Close tab (⌘W)" on macOS, "Close tab (Ctrl+W)" elsewhere), press <kbd>⌘W</kbd> / <kbd>Ctrl+W</kbd>, or use **Close Tab** in the tab menu. Pinned tabs have no × button: use the shortcut or the menu.
+- When you close the tab you are on, Nav0 switches to the tab on its left, or to the next one if it was the first.
+- Closing a window's last tab closes the window.
+- Tabs closed with the **×** button or the tab menu, and tabs a page closes itself, go into **Recently Closed**. <kbd>⇧⌘T</kbd> / <kbd>Ctrl+Shift+T</kbd> (**File › Reopen Closed Tab** in the macOS menu bar) reopens the most recent of them in the current window, at the end of the strip. **⋮ › History › Recently Closed** lists up to 10 so you can pick one. Details in [Sessions & Restore](/guide/sessions).
 
-## Tab Restoration
+### Hibernation
 
-Nav0 tracks recently closed tabs and windows so you can recover from accidental closes:
+Once an hour Nav0 looks at every open tab. Any tab you haven't switched to for more than **72 hours** is unloaded: its page is closed to free memory, but the tab keeps its place, title and icon. Click it and the page loads again from its address.
 
-- **Recently closed tabs** — Up to 10 tabs are tracked per window, with URL, title, and favicon preserved
-- **Recently closed windows** — Up to 3 windows are tracked, including their full tab list
-- **Keyboard shortcut** — Cmd+Shift+T / Ctrl+Shift+T reopens the last closed tab
+- The active tab of each window, the New Tab page and Nav0's own pages (Settings, History and so on) are never unloaded.
+- Pinned tabs and tabs playing audio are **not** exempt.
+- What is lost: the tab's back/forward history, its scroll position, and anything you had typed into the page. Mute stays.
+- There is no setting to change the 72 hours or turn hibernation off.
 
-## Multi-Window Support
+Most tabs restored from your last session start out the same way: they show their saved title and icon and load only when you click them. See [Sessions & Restore](/guide/sessions).
 
-Nav0 supports multiple independent browser windows. Each window has its own tab strip, navigation bar, and session.
+## Details
 
-### Moving Tabs Between Windows
+| | |
+| --- | --- |
+| Tab width | 220 px, shrinking to 72 px (82 px for a muted tab). Pinned tabs are 36 px (56 px when muted). |
+| Strip scrolling | Arrow buttons at the ends, 200 px per click. |
+| New tab placement | End of the strip, or right after the opening page for tabs opened from a page. Never among pinned tabs. |
+| Recently closed tabs | Up to **10**, from all normal windows: tabs closed with the × button, the tab menu or by the page. Kept in memory only, so the list is empty after Nav0 restarts. Nav0's own pages and New Tab pages are not added. |
+| Hibernation | Checked every **hour**; tabs not switched to for more than **72 hours**. Not the active tab, not Nav0's own pages. |
+| Mute | Kept when the tab navigates, moves to another window or is hibernated. Not kept across a restart. |
+| Pinned state | Saved with the session and put back when the session is restored. See [Sessions & Restore](/guide/sessions). |
 
-There are two ways to move tabs:
+## In a private window
 
-1. **Context menu** — Right-click a tab → Move to New Window (detaches the tab into a new window)
-2. **Cmd+O tab switcher** — Drag and drop tabs between windows visually (see below)
+The tab strip, the tab menu, pinning, muting and reordering work the same. The differences:
 
-### Private Windows
+- Closed tabs are **not** remembered: <kbd>⇧⌘T</kbd> / <kbd>Ctrl+Shift+T</kbd> doesn't reopen tabs there, and **⋮ › History** shows "Not available in private mode" under Recently Closed.
+- The tab menu has no **Move to Another Window**, and tabs can't be dragged out of the strip. See [Private Browsing](/guide/private-browsing).
 
-Private windows run in a completely separate partition. Tabs from private windows cannot be moved to normal windows, and vice versa. See [Private Browsing](/guide/private-browsing) for details.
+## What it doesn't do
 
-## Cmd+O Tab Switcher
+- **No tab groups and no vertical tabs.** One horizontal strip per window.
+- **No sound indicator.** Nav0 doesn't mark tabs that are playing audio; it only marks tabs you muted.
+- **No middle-click or double-click actions on tabs.**
+- **No "close tabs to the right"**, no "bookmark all tabs" and no "reload all tabs".
+- **No per-tab memory or CPU readout.**
 
-Press **Cmd+O** (macOS) or **Ctrl+O** (Windows/Linux) to open the tab switcher overlay — a visual grid of all open tabs across all windows.
+## Privacy notes
 
-### Features
+- Everything about your tabs stays on your device. The Recently Closed tab list lives in memory and is gone when Nav0 quits.
+- Your open normal windows and their tabs are saved to a file in Nav0's data folder every 60 seconds, for session restore. Private windows are never saved. See [Sessions & Restore](/guide/sessions).
+- A hibernated tab makes a fresh request to its site when you open it again, as any page load does.
 
-- **Window grouping** — Tabs are organized by window, with each group color-coded
-- **Search** — Type to filter tabs by title or URL
-- **Keyboard navigation** — Arrow keys to move between tabs, Enter to switch
-- **Drag and drop** — Move tabs between windows by dragging them between groups
-- **Privacy-aware** — Only shows tabs matching the current context (private windows see only private tabs)
+## Verify it yourself
 
-The tab switcher is the fastest way to find a specific tab when you have many open across multiple windows.
+- Where new tabs are inserted (after the opener, never among pinned tabs): [`app-window.ts` L492–L538](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/browser/app-window.ts#L492-L538)
+- Links that open a new tab open it in the background, next to the page: [`tab.ts` L1033–L1038](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/browser/tab.ts#L1033-L1038)
+- The tab menu and its items: [`app-window-manager.ts` L1339–L1471](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/browser/app-window-manager.ts#L1339-L1471)
+- How the × button and the tab menu add a closed tab to Recently Closed: [`app-window-manager.ts` L423–L435](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/browser/app-window-manager.ts#L423-L435) and [L1403–L1424](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/browser/app-window-manager.ts#L1403-L1424)
+- The limit of 10 closed tabs and the 72-hour, hourly hibernation check: [`app-window-manager.ts` L31–L36 and L244–L264](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/browser/app-window-manager.ts#L244-L264)
+- Which tab becomes active when you close one, and closing the window with its last tab: [`browser-manager.ts` L353–L378](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/renderer/browser-layout/browser-manager.ts#L353-L378)
+- Tab sizes: [`index.css` L250–L259 and L329–L387](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/renderer/browser-layout/index.css#L250-L259)
 
-## Command-K Search
+## FAQ
 
-Press **Cmd+K** (macOS) or **Ctrl+K** (Windows/Linux) to open the command palette — a unified search across everything in your browser:
+### What happens to tabs I don't look at for a long time?
 
-- **Open tabs** — Search by title or URL, with a "switch to tab" action
-- **Bookmarks** — Search and navigate to bookmarks
-- **History** — Search your browsing history
-- **Downloads** — Search your download history
-- **Web search** — Fall through to your configured search engine
+Nav0 checks once an hour and unloads any tab you haven't switched to for more than 72 hours. The tab keeps its place, title and icon, and loads its page again when you click it. Its back/forward history, scroll position and anything typed into the page are lost. There is no setting to turn this off.
 
-### Search Filtering
+### Are pinned tabs saved with the session?
 
-Filter results by type using category tabs: All, Tabs, Bookmarks, History, Downloads. Each result shows its favicon, title, and metadata (date, file size, etc.).
+Yes. The saved session records which tabs are pinned, and a restored session puts the pins back. See [Sessions & Restore](/guide/sessions).
 
-## Keyboard Shortcuts for Tabs
+### Can I close a tab with a middle click?
 
-| Action             | macOS       | Windows/Linux |
-| ------------------ | ----------- | ------------- |
-| New Tab            | Cmd+T       | Ctrl+T        |
-| Close Tab          | Cmd+W       | Ctrl+W        |
-| Reopen Closed Tab  | Cmd+Shift+T | Ctrl+Shift+T  |
-| Command Palette    | Cmd+K       | Ctrl+K        |
-| Tab Switcher       | Cmd+O       | Ctrl+O        |
-| New Window         | Cmd+N       | Ctrl+N        |
-| New Private Window | Cmd+Shift+N | Ctrl+Shift+N  |
-
-All keyboard shortcuts are customizable. See [Keyboard Shortcuts](/guide/keyboard-shortcuts) for the full list.
-
-## Frequently Asked Questions
-
-### How many tabs can I have open?
-
-There is no artificial limit. Nav0 supports unlimited tabs. With tab hibernation, inactive tabs consume minimal resources, so you can keep many tabs open without significant memory impact.
-
-### Do pinned tabs persist across restarts?
-
-Yes. Pinned tabs are preserved when you close and reopen the browser.
-
-### Can I search across tabs from all windows?
-
-Yes. Both the Cmd+O tab switcher and the Cmd+K command palette search across all open tabs in all windows (filtered by private/non-private context).
-
-### Does tab hibernation lose my scroll position or form data?
-
-When a tab is hibernated and later reloaded, the page loads fresh from the server. Scroll position and unsaved form data are not preserved. If you're working on something important, save your work before leaving the tab inactive for extended periods.
-
-### Can I disable tab hibernation?
-
-Tab hibernation is automatic and not configurable. Tabs must be inactive for 72 hours before they are considered for hibernation — regular use prevents it entirely.
+No. Nav0 has no middle-click action on tabs. Close a tab with its × button, <kbd>⌘W</kbd> / <kbd>Ctrl+W</kbd>, or Close Tab in the tab's right-click menu.
 
 ---
 
-_See also: [Keyboard Shortcuts](/guide/keyboard-shortcuts) · [Private Browsing](/guide/private-browsing) · [Features Overview](/guide/features)_
+_Nav0 is a minimal, privacy-focused browser that collects zero data. It's open source, free, and built on the belief that your browser should do one thing well: let you browse the web. [Get started](/guide/getting-started)._
