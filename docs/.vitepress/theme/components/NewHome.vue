@@ -23,10 +23,10 @@
           <div class="nv-hero-stage-glow" />
           <img
             class="nv-hero-shot"
-            src="/homepage-screenshot.png"
-            alt="The Nav0 browser new tab page, showing the search field, bookmarks, and frequently visited sites."
-            width="2880"
-            height="1800"
+            src="/homepage-screenshot.webp"
+            alt="Nav0 v0.5.1 on Linux showing the New Tab page: a greeting, the search field, bookmarks and frequently visited sites, with other tabs open in the strip."
+            width="2560"
+            height="1592"
             loading="eager"
             decoding="async"
           />

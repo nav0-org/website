@@ -1,14 +1,16 @@
 ---
-title: 'Nav0 Ad Blocker — Built-In Ad & Tracker Blocking'
-description: "Nav0's built-in ad blocker blocks ads, trackers, and video ads at the network level with zero configuration. No extensions required. Learn how it works."
-eyebrow: Feature Guide
+title: 'Ad Blocker — How Nav0 Blocks Ads and Trackers'
+description: "Nav0's built-in blocker cancels requests to 280 ad and tracker domains and 39 URL patterns, then hides ad elements. What it does in v0.5.1, and what it doesn't."
+eyebrow: Privacy & Security
+tagline: 'A built-in list of ad and tracker domains, URL patterns and page clean-up, on by default.'
+verifiedIn: 'v0.5.1'
 head:
   - - meta
     - property: og:type
       content: article
   - - meta
     - property: article:section
-      content: Features
+      content: Documentation
   - - script
     - type: application/ld+json
     - |
@@ -18,42 +20,34 @@ head:
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does Nav0 have a built-in ad blocker?",
+            "name": "Does the ad blocker work in private windows?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Nav0 includes a built-in ad blocker that is enabled by default. It blocks ads, trackers, and video ads at the network level using four filter lists: EasyList, EasyPrivacy, Peter Lowe's Ad Server List, and Fanboy's Annoyances. No browser extension is required."
+              "text": "Yes. The request filter runs on both the normal and the private session, and the page clean-up runs in tabs of both kinds of window."
             }
           },
           {
             "@type": "Question",
-            "name": "How does Nav0 block ads without an extension?",
+            "name": "How do I turn the ad blocker off for one site?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nav0 intercepts network requests at the browser level before they reach the page. It checks every request against known ad and tracker domains, blocks matching URL patterns, removes ad-related page elements with cosmetic filtering, and injects a mock IMA SDK to suppress video ads. All processing happens locally on your device."
+              "text": "Add the site under Settings › Privacy & Security › Ad & Tracker Blocking › Allowed Sites. Requests made by pages on that site or its subdomains are no longer filtered, and no clean-up scripts run there. Reload the page to see the change."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I disable the ad blocker for specific websites?",
+            "name": "Why do I still see ads on YouTube?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Nav0 supports a per-site whitelist. You can add any domain to the allowed list in Settings > Privacy > Ad Blocker, and the ad blocker will be disabled for that site while remaining active everywhere else."
+              "text": "On YouTube, Spotify, Netflix, Twitch and the other streaming sites in Nav0's list, the URL-pattern check and the page clean-up are switched off so that video and audio play normally. Only the domain list applies there."
             }
           },
           {
             "@type": "Question",
-            "name": "Does the Nav0 ad blocker work on YouTube and streaming sites?",
+            "name": "Does the ad blocker send anything anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nav0 uses smart streaming site detection. On sites like YouTube, Netflix, Spotify, and Twitch, CSS and JavaScript injection are skipped to avoid breaking the player, but network-level domain blocking still applies. This balances ad reduction with site compatibility."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What filter lists does Nav0 use?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Nav0 ships with four filter lists: EasyList (standard ad-blocking rules), EasyPrivacy (tracking protection rules), Peter Lowe's Ad Server List (lightweight domain-level blocking), and Fanboy's Annoyances (cookie notices, social widgets, and popups — disabled by default). You can enable or disable each list individually."
+              "text": "No. The lists are built into Nav0, nothing is downloaded to update them, and Nav0 doesn't count or report what it blocks."
             }
           }
         ]
@@ -64,23 +58,17 @@ head:
       {
         "@context": "https://schema.org",
         "@type": "HowTo",
-        "name": "How to Configure Nav0's Built-In Ad Blocker",
-        "description": "Configure Nav0's ad blocker to manage filter lists and whitelist specific sites. No extension required.",
+        "name": "How to turn off Nav0's ad blocker everywhere or for one site",
         "step": [
           {
             "@type": "HowToStep",
-            "name": "Open ad blocker settings",
-            "text": "Go to Settings, then Privacy, then Ad Blocker to access all ad blocker configuration options."
+            "position": 1,
+            "text": "To switch it off everywhere, open Settings (⌘, / Ctrl+,) › Privacy & Security and turn off Ad & Tracker Blocking. Requests stop being filtered at once; pages already open keep their clean-up until you reload them."
           },
           {
             "@type": "HowToStep",
-            "name": "Toggle filter lists",
-            "text": "Enable or disable individual filter lists: EasyList (ads), EasyPrivacy (trackers), Peter Lowe's list (domains), and Fanboy's Annoyances (cookie banners and popups)."
-          },
-          {
-            "@type": "HowToStep",
-            "name": "Whitelist specific sites",
-            "text": "Add domains to the Allowed Sites list to disable the ad blocker for sites that break or require ad scripts to function."
+            "position": 2,
+            "text": "To switch it off for one site, type the site under Allowed Sites (for example example.com) and click Add Site. It also covers the site's subdomains. Reload the page."
           }
         ]
       }
@@ -88,98 +76,99 @@ head:
 
 # Ad Blocker
 
-Nav0 includes a built-in ad blocker that is enabled by default. It blocks ads, trackers, and video ads at the network level — no extension required, no configuration needed, no data sent anywhere.
+Nav0's ad blocker is a fixed list built into the browser: it cancels third-party requests to 280 ad and tracking domains or to addresses that match 39 ad-related patterns, and then cleans ad elements out of the page.
 
-## How It Works
+::: tip At a glance
+- **On by default,** in normal and private windows.
+- **Where:** **Settings › Privacy & Security › Ad & Tracker Blocking**.
+- **Blocks:** third-party requests to 280 listed domains and their subdomains, and third-party requests whose address matches one of 39 patterns.
+- **Per site:** add a site to **Allowed Sites** to switch the blocker off there.
+- **Leaves your device:** nothing. No list downloads, no counters.
+:::
 
-Nav0's ad blocker operates at four levels, all running locally on your device:
+## How to use it
 
-### 1. Network-Level Domain Blocking
+There's nothing to set up: the blocker is on when you install Nav0.
 
-Every network request is checked against a curated list of known ad and tracking domains. Requests to these domains are blocked before they reach the page. This covers major ad networks including Google Ads, Facebook/Meta pixels, Amazon Ads, Adobe/Demdex, Criteo, and dozens more.
+1. To switch it off everywhere, open **Settings** (<kbd>⌘,</kbd> / <kbd>Ctrl+,</kbd>) › **Privacy & Security** and turn off **Ad & Tracker Blocking**. Requests stop being filtered at once; pages already open keep their clean-up until you reload them.
+2. To switch it off for one site, type the site under **Allowed Sites** (for example `example.com`) and click **Add Site**. It also covers the site's subdomains. Reload the page.
 
-The domain list is maintained directly in Nav0's source code — fully auditable, no remote fetching of rules at runtime.
+## How it works
 
-### 2. URL Pattern Matching
+### 1. Requests
 
-Beyond domain blocking, Nav0 matches URL patterns commonly associated with ad delivery. This catches ads served from first-party domains that wouldn't be caught by domain blocking alone.
+Every request made in a normal or private window goes through Nav0's request filter. It decides in this order:
 
-### 3. Cosmetic Filtering
+1. **Captcha and bot checks are never blocked.** Any address containing `hcaptcha.com`, `recaptcha`, `challenges.cloudflare.com`, `arkoselabs.com`, `funcaptcha.com` or `geetest.com` goes through.
+2. **Allowed Sites.** If the frame making the request (or, without a frame, the referrer) is on an allowed site or its subdomain, the request goes through.
+3. **Pages you open and first-party requests are never blocked.** The page loaded in the tab goes through, and so does anything from the same site as the frame that asked for it.
+4. **Domain list.** A request to one of the 280 listed domains, or a subdomain of one, is cancelled.
+5. **Streaming sites stop here.** On YouTube, youtu.be, youtube-nocookie.com, Spotify, Netflix, Hulu, Disney+, Twitch, Vimeo, Dailymotion, Crunchyroll, Prime Video, Peacock, Apple Music and Apple TV, the next step is skipped.
+6. **URL patterns.** A request whose address matches one of 39 patterns is cancelled. Examples: `/ads/`, `/advert`, `/banner/`, `/sponsor`, `/pixel/`, `/tracking/`, `/beacon/`, `?ad_`, `/pagead/`, `/vast/`, `/vpaid/`, `/preroll`, `/ima3/`.
 
-After a page loads, Nav0 removes ad-related HTML elements from the page using CSS selectors. This cleans up visual remnants like empty ad containers, sticky ad banners, and placeholder frames that remain after network blocking.
+The domain list covers ad networks and exchanges, analytics and tracking services, data-management platforms, retargeting, content-recommendation widgets, social widgets, video-ad networks, affiliate tracking and pop-under networks. Examples: `doubleclick.net`, `googlesyndication.com`, `google-analytics.com`, `amazon-adsystem.com`, `scorecardresearch.com`, `taboola.com`, `outbrain.com`, `criteo.com`, `hotjar.com`, `mixpanel.com`.
 
-### 4. Video Ad Blocking
+Some domains are left off on purpose, with the reason noted in the source: `googletagmanager.com` (some sites load their configuration through it), `facebook.net` and `connect.facebook.net` ("Login with Facebook"), `onesignal.com` (push notifications) and `cdn.cookielaw.org` (sites that need it to start).
 
-Nav0 injects a mock Google IMA SDK (Interactive Media Ads) early in the page lifecycle. This intercepts the ad loading pipeline that many video players use, preventing pre-roll, mid-roll, and companion video ads from loading.
+### 2. Page clean-up
 
-## Filter Lists
+In each tab, unless the page is on an allowed site, a streaming site, a `Nav0://` page or a `file://` page, Nav0 adds two scripts to the page:
 
-Nav0 ships with four built-in filter lists. Each can be enabled or disabled individually in Settings.
+- **When a page starts loading:** a stand-in for Google's IMA video-ad library, so players that use it skip their ads; a hook on video playback that pauses and mutes videos that look like ads (an ad-like address, or inside an ad-like container), except videos served from the page's own host; and a check that drops scripts a page creates from 12 ad-serving hosts, such as `securepubads.g.doubleclick.net` and `cdn.taboola.com`, and points frames it creates from those hosts, or from six more ad networks such as `adnxs.com`, at a blank page.
+- **When the page's content is ready:** a style sheet that hides common ad elements, a watcher that hides ads and ad videos the page adds later, and, for about 30 seconds, a check once a second for full-screen overlays (z-index above 999999, wider than 40% and taller than 25% of the window). It hides those unless they look like a cookie, consent, login, sign-up or paywall dialog.
 
-| Filter List                     | Purpose                                                              | Default  |
-| ------------------------------- | -------------------------------------------------------------------- | -------- |
-| **EasyList**                    | Standard ad-blocking rules — the most widely used ad filter list     | Enabled  |
-| **EasyPrivacy**                 | Tracking protection rules — blocks analytics and tracking scripts    | Enabled  |
-| **Peter Lowe's Ad Server List** | Lightweight domain-level blocking — minimal overhead, broad coverage | Enabled  |
-| **Fanboy's Annoyances**         | Cookie consent banners, social widgets, and newsletter popups        | Disabled |
+## Details
 
-All lists are well-established, community-maintained, and open source.
+| | |
+| --- | --- |
+| Domains | **280**, each matched exactly or as a parent domain (`doubleclick.net` also blocks `ad.doubleclick.net`) |
+| URL patterns | **39** regular expressions, tested against the whole address, third-party requests only |
+| Page-script hosts | **12** for scripts; frames: those 12 and 6 more |
+| "Same site" | The last two parts of the host name, or the last three for 24 known two-part endings such as `co.uk`. The same rule as [Cookies](/guide/cookies). |
+| Private windows | Same filter, same clean-up |
+| Updates | Only with a new Nav0 version |
+| Switching off | Network filter: at once. Page clean-up: from the next page load. |
 
-## Streaming Site Compatibility
+## What it doesn't do
 
-Aggressive ad blocking can break video players on streaming sites. Nav0 handles this with smart detection: on sites like YouTube, Netflix, Spotify, Twitch, Hulu, Disney+, Vimeo, Crunchyroll, and Apple TV+, CSS and JavaScript ad-blocking injection is skipped entirely to avoid interfering with the player.
+- **No blocking of first-party ads.** Ads served from the site's own domain, or its subdomains, are never blocked by the request filter.
+- **No blocking of pages you open.** Typing or clicking through to a listed domain loads it.
+- **No counter or badge.** Nav0 doesn't show or record how much it blocked.
+- **No custom rules or element picker.** The only per-site control is **Allowed Sites**.
+- **Little on streaming sites.** Only the domain list applies there; the patterns and page clean-up are off.
+- **No guarantee against detection.** The clean-up scripts run inside the page, so a page can see that functions such as `document.createElement` and `HTMLMediaElement.prototype.play` have been replaced.
 
-Network-level domain blocking still applies on these sites, so tracker and analytics requests are blocked — but the video player itself is left untouched.
+## Privacy notes
 
-**Full list of streaming sites with smart exceptions:**
+- Everything is local. The lists are compiled into Nav0, nothing is fetched to update them, and blocked requests are not logged or reported.
+- Cookies are handled separately; see [Cookies](/guide/cookies).
 
-YouTube, Spotify, Netflix, Hulu, Disney+, Twitch, Vimeo, Dailymotion, Crunchyroll, Prime Video, Peacock, Apple Music, and Apple TV+.
+## Verify it yourself
 
-## Per-Site Whitelist
+- The request filter and its order: [`settings-enforcer.ts` L381–L499](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/settings/settings-enforcer.ts#L381-L499)
+- Captcha markers: [`ad-block-lists.ts` L19–L26](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/ad-blocker/ad-block-lists.ts#L19-L26); domains, with the notes on what was removed: [L42–L381](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/ad-blocker/ad-block-lists.ts#L42-L381); URL patterns: [L384–L424](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/ad-blocker/ad-block-lists.ts#L384-L424)
+- The page scripts: [`ad-block-lists.ts` L427](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/ad-blocker/ad-block-lists.ts#L427) (style sheet), [L697](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/ad-blocker/ad-block-lists.ts#L697) (on load), [L1060](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/ad-blocker/ad-block-lists.ts#L1060) (on content ready)
+- When the page scripts are added, and when not: [`tab.ts` L1282–L1338](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/main/browser/tab.ts#L1282-L1338)
+- The streaming sites: [`app-constants.ts` L335–L351](https://github.com/nav0-org/nav0-browser/blob/v0.5.1/src/constants/app-constants.ts#L335-L351)
 
-Some sites break or degrade when ads are blocked — login walls, paywalls, or functionality that depends on ad-adjacent scripts. Nav0 lets you whitelist specific domains:
+## FAQ
 
-1. Open **Settings** → **Privacy** → **Ad Blocker**
-2. Add the domain to the **Allowed Sites** list
-3. The ad blocker is fully disabled for that domain
+### Does the ad blocker work in private windows?
 
-The whitelist applies immediately to all open tabs on the whitelisted domain.
+Yes. The request filter runs on both the normal and the private session, and the page clean-up runs in tabs of both kinds of window.
 
-## Configuration
+### How do I turn the ad blocker off for one site?
 
-The ad blocker is managed in **Settings** → **Privacy** → **Ad Blocker**:
+Add the site under Settings › Privacy & Security › Ad & Tracker Blocking › Allowed Sites. Requests made by pages on that site or its subdomains are no longer filtered, and no clean-up scripts run there. Reload the page to see the change.
 
-- **Enable/Disable** — Turn the ad blocker on or off globally
-- **Filter Lists** — Toggle individual filter lists
-- **Allowed Sites** — Per-site whitelist
+### Why do I still see ads on YouTube?
 
-All settings are stored locally. No ad-blocking preferences leave your device.
+On YouTube, Spotify, Netflix, Twitch and the other streaming sites in Nav0's list, the URL-pattern check and the page clean-up are switched off so that video and audio play normally. Only the domain list applies there.
 
-## What We Don't Do
+### Does the ad blocker send anything anywhere?
 
-- **No "acceptable ads" program** — We don't whitelist ads from paying advertisers
-- **No remote rule fetching** — Filter lists are bundled with the browser, not downloaded at runtime
-- **No ad-block detection bypassing** — We don't engage in arms races with anti-ad-block scripts
-- **No analytics on blocked ads** — We don't count or report what was blocked
-
-## Frequently Asked Questions
-
-### Does the ad blocker slow down browsing?
-
-No — it typically speeds it up. By blocking ad network requests before they execute, pages load faster and use less bandwidth. The blocking happens at the network level before any rendering occurs.
-
-### Can I use browser extensions for ad blocking instead?
-
-Nav0 does not currently support browser extensions. The built-in ad blocker is designed to provide strong ad and tracker blocking without the complexity and security risks of extension APIs.
-
-### How often are the filter lists updated?
-
-Filter lists are updated with each Nav0 release. Because blocking happens at both the domain and pattern level, the lists remain effective between updates.
-
-### Does the ad blocker work in private browsing?
-
-Yes. The ad blocker is active in both normal and private browsing windows with the same configuration.
+No. The lists are built into Nav0, nothing is downloaded to update them, and Nav0 doesn't count or report what it blocks.
 
 ---
 
-_See also: [Privacy & Tracking Protection](/guide/privacy-protection) · [Features Overview](/guide/features) · [Private Browsing](/guide/private-browsing)_
+_Nav0 is a minimal, privacy-focused browser that collects zero data. It's open source, free, and built on the belief that your browser should do one thing well: let you browse the web. [Get started](/guide/getting-started)._

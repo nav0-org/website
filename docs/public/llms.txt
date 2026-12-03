@@ -12,6 +12,38 @@ Nav0 collects no data, makes no idle network requests, and stores everything loc
 - [Philosophy](https://nav0.org/guide/philosophy): Why Nav0 does one thing — browse the web — and deliberately omits AI, sync, crypto, and VPN features.
 - [Getting Started](https://nav0.org/guide/getting-started): Install Nav0, set it as default, and learn the core workflow in a few minutes.
 
+## Feature guide
+
+One page per feature, each checked against the source code of Nav0 v0.5.1.
+
+- [Command K](https://nav0.org/guide/command-k): Command K searches this window's tabs, your bookmarks, history and downloads from one box in Nav0. It runs on your device: nothing is sent while you type.
+- [Tab Switcher](https://nav0.org/guide/tab-switcher): The Nav0 Tab Switcher (⌘O / Ctrl+O) shows the tabs of all your normal windows, or all your private ones, as one grid to search, switch to, reorder and drag.
+- [Address Bar & Search](https://nav0.org/guide/address-bar): How Nav0's address bar tells addresses from searches, what its suggestions show, how to pick a search engine, and why nothing you type is sent before Enter.
+- [New Tab Page](https://nav0.org/guide/new-tab): Nav0's New Tab page: one search box for your tabs, bookmarks, history, downloads and the web, plus rows of your bookmarks and most-visited pages. No feeds.
+- [Tab Jump](https://nav0.org/guide/tab-jump): Hold Alt (Option on macOS) and type a tab's number to jump to it in Nav0, two-digit numbers included: how tabs are counted and the timing.
+- [Keyboard Shortcuts](https://nav0.org/guide/keyboard-shortcuts): The keyboard shortcuts in Nav0 v0.5.1 for macOS, Windows and Linux: tabs, windows, navigation, find, zoom and tab jump, checked against the source code.
+- [Tab Management](https://nav0.org/guide/tab-management): How tabs work in Nav0 v0.5.1: where new tabs open, pinning and muting, the tab menu, closing and reopening tabs, and hibernation after 72 hours unused.
+- [Moving Tabs Between Windows](https://nav0.org/guide/moving-tabs): Move a tab to another Nav0 window or into a new one by dragging it, from the tab menu, or in the Tab Switcher. The page keeps running: nothing reloads.
+- [Sessions & Restore](https://nav0.org/guide/sessions): What Nav0 v0.5.1 opens at startup, how to reopen closed tabs and windows, what the saved session holds, and where it is stored.
+- [Command Line](https://nav0.org/guide/command-line): Start Nav0 from a terminal: nav0 -u opens addresses as tabs in a new window and nav0 -p opens a private window. How to install the command.
+- [History](https://nav0.org/guide/history): Nav0 records one history row per visit, with how long the page was open and how long it was active. It all stays in a local database on your device.
+- [Bookmarks](https://nav0.org/guide/bookmarks): Nav0 keeps bookmarks in two lists, Reading Queue and Reference, set from one toolbar button. They are stored on your device only: no account, no sync.
+- [Downloads](https://nav0.org/guide/downloads): How downloads work in Nav0: where files are saved, pausing, resuming after you quit, the Downloads page and its storage summary, and private windows.
+- [Clearing Your Data](https://nav0.org/guide/clearing-data): What Nav0's Clear Browsing Data dialog, Auto-delete and clear-on-close settings remove in v0.5.1, and what none of them touch.
+- [Privacy & Security Overview](https://nav0.org/guide/privacy-protection): Every privacy and security protection in Nav0 v0.5.1, whether it is on by default, and whether it applies in normal and private windows.
+- [Private Windows](https://nav0.org/guide/private-browsing): Nav0 private windows keep history, cookies and cache in memory and wipe them when you close the last private tab or quit. What they keep, and where.
+- [Ad Blocker](https://nav0.org/guide/ad-blocker): Nav0's built-in blocker cancels requests to 280 ad and tracker domains and 39 URL patterns, then hides ad elements. What it does in v0.5.1, and what it doesn't.
+- [Cookies](https://nav0.org/guide/cookies): How Nav0 v0.5.1 handles cookies: what the third-party setting strips, what Block all cookies does, cookie exceptions, and clearing cookies.
+- [Site Permissions](https://nav0.org/guide/permissions): How Nav0 handles a site's request for your location, camera, microphone or notifications: the prompt, each answer, saved answers, and pop-ups.
+- [Connection Security](https://nav0.org/guide/connection-security): How Nav0 upgrades the addresses you type to HTTPS, what the certificate warning and the lock popover show, what Proceed trusts, and the error pages.
+- [User Agent & Proxy](https://nav0.org/guide/network): Which user agent Nav0 sends and how to change it, the Client Hints it aligns, the Google sign-in exception, and the direct, system, manual and PAC proxy modes.
+- [Reader Mode](https://nav0.org/guide/reader-mode): Nav0's reader mode uses Mozilla's Readability to show an article's text and images in a plain serif layout: which pages qualify, how it looks, its limits.
+- [Page Tools](https://nav0.org/guide/page-tools): Find in page, zoom, printing, the PDF viewer, the link address bar, the right-click menu, Hard Reload, full screen and developer tools in Nav0 v0.5.1.
+- [Everything Nav0 Connects To](https://nav0.org/guide/network-requests): Every request Nav0 v0.5.1's own code makes besides the pages you open: search, site icons, IP location, issue reports and downloads. No telemetry.
+- [Verify Your Copy](https://nav0.org/guide/verify): Check that your Nav0 download is the file on the GitHub release: compare SHA-256 checksums, trace v0.5.1 to its tag and build, and see what isn't signed.
+- [Reporting Issues](https://nav0.org/guide/reporting-issues): How to report a bug from inside Nav0, exactly what the report sends (your text, up to 3 images, five lines of system info) and where it is published.
+- [Settings Reference](https://nav0.org/guide/settings): The settings in Nav0 v0.5.1: each label, its default, what it does, and whether it also applies to private windows.
+
 ## Browser comparisons
 
 - [Nav0 vs Brave](https://nav0.org/blog/nav0-vs-brave): Why real privacy shouldn't ship with a crypto wallet, an ad network, and a VPN upsell.
@@ -35,6 +67,6 @@ Nav0 collects no data, makes no idle network requests, and stores everything loc
 
 - [Blog](https://nav0.org/blog/): Essays on privacy, browser comparisons, performance, and the open web.
 - [Release Notes](https://nav0.org/releases/): Every shipped version, with literal patch notes and no marketing-speak.
-- [Features](https://nav0.org/guide/features): The full, deliberately short list of what Nav0 does.
+- [Tour of Nav0](https://nav0.org/guide/features): A map of everything Nav0 does and the standard features it has, each linked to its page.
 - [What Nav0 Doesn't Do](https://nav0.org/guide/un-features): The "un-features" — AI, sync, crypto, VPN, accounts, telemetry — and why they are absent by design.
 - [Privacy](https://nav0.org/guide/privacy): How privacy is the architecture, not a setting you have to find and toggle.

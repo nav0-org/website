@@ -19,6 +19,8 @@ const effective = computed(() => frontmatter.value.effective as string | undefin
 const lastUpdated = computed(() => frontmatter.value.lastUpdated as string | undefined);
 const version = computed(() => frontmatter.value.version as string | undefined);
 const versionIcon = computed(() => (frontmatter.value.versionIcon as string) || 'file');
+// Guide pages: the Nav0 release the page was last checked against, e.g. 'v0.5.1'.
+const verifiedIn = computed(() => frontmatter.value.verifiedIn as string | undefined);
 </script>
 
 <template>
@@ -27,7 +29,7 @@ const versionIcon = computed(() => (frontmatter.value.versionIcon as string) || 
       <div v-if="eyebrow" class="lp-eyebrow">{{ eyebrow }}</div>
       <h1 v-if="title" class="lp-title">{{ title }}</h1>
       <p v-if="tagline" class="lp-tagline">{{ tagline }}</p>
-      <div v-if="effective || lastUpdated || version" class="lp-meta-row">
+      <div v-if="effective || lastUpdated || version || verifiedIn" class="lp-meta-row">
         <span v-if="effective" class="lp-pill">
           <svg
             class="lp-pill-ico"
@@ -110,6 +112,26 @@ const versionIcon = computed(() => (frontmatter.value.versionIcon as string) || 
             <polyline points="14 2 14 8 20 8"></polyline>
           </svg>
           <span class="lp-pill-mono">{{ version }}</span>
+        </span>
+        <span v-if="verifiedIn" class="lp-pill" title="Every statement on this page was checked against this release">
+          <svg
+            class="lp-pill-ico"
+            xmlns="http://www.w3.org/2000/svg"
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <strong>Verified against</strong>
+          <span class="lp-pill-mono">Nav0 {{ verifiedIn }}</span>
         </span>
       </div>
     </div>
